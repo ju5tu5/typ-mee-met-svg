@@ -1,472 +1,978 @@
 <!doctype html>
-<html lang="en">
+<html lang="nl">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>jPress</title>
+    <title>Typ mee met SVG</title>
     <link rel="stylesheet" href="assets/styles/deck.css" />
     <link rel="stylesheet" href="assets/styles/layouts.css" />
-    <link rel="stylesheet" href="assets/styles/theme.css" />
-    <!-- <link rel="stylesheet" href="assets/styles/theme-system7.css" /> -->
-    <style>
-      /* Only for the sample slides: the table of keys and your own layout. */
-      table {
-        align-self: start;
-      }
-
-      th {
-        padding-inline-end: 1em;
-        text-align: start;
-        vertical-align: top;
-      }
-
-      @layer layouts {
-        .sidebar {
-          --columns: 12rem minmax(0, 1fr);
-        }
-      }
-    </style>
-    <script src="assets/vendor/marked.js" defer></script>
+    <link rel="stylesheet" href="assets/styles/theme-system7.css" />
     <script src="assets/vendor/shiki.js" defer></script>
     <script src="assets/scripts/jpress.js" defer></script>
   </head>
   <body>
     <header>
-      <p>jPress</p>
-      <!-- <p>Optional text on the right</p> -->
+      <p>Typ mee met SVG</p>
     </header>
 
     <main tabindex="0" autofocus>
-      <!-- MARK: Introduction
+      <!-- MARK: Intro (4 minuten)
       -->
 
       <section class="cover" id="start">
-        <h1>Welcome to jPress</h1>
+        <h1>Typ mee met SVG</h1>
         <p>
-          A browser based slide-deck tool using
-          <abbr title="HyperText Markup Language">HTML</abbr> and
-          <abbr title="Cascading Stylesheets">CSS</abbr> for content and layout
-          and as little <abbr title="Javascript">JS</abbr> as possible. It is
-          inspired by <a href="https://remarkjs.com/">remarkjs.com</a>,
-          highlighting is handled by <a href="https://shiki.style">Shiki</a> and
-          Markdown parsing by <a href="https://marked.js.org">marked</a>. Press
-          <kbd>Space</kbd>, <kbd>Page Down</kbd>, an arrow key, or just scroll
-          to go to the next slide.
+          Als zelfrespecterend frontender stuur je seizoensgroetjes natuurlijk
+          via een url in een appje of email. We maken samen een digitale kaart,
+          met niets anders dan een
+          <abbr title="HyperText Markup Language">HTML</abbr>-bestand en een
+          browser.
         </p>
       </section>
 
-      <section>
-        <h2>Slides are defined in HTML</h2>
-        <p>
-          Every slide sits inside a section within the main tag. The heading
-          sits at the top, and everything else stacks below it. There are
-          different classes you can use on the section for specific slide
-          layouts using grid.
-        </p>
-        <ul>
-          <li>
-            The body’s <code>header</code> and <code>footer</code> stay visible
-            on every slide.
-          </li>
-          <li>Each <code>section</code> in <code>main</code> is one slide</li>
-          <li>Classes on the section set its grid</li>
-          <li>The number of the current slide appears in the footer</li>
-        </ul>
-      </section>
-
-      <section id="navigation">
-        <h2>Find your way around</h2>
-        <table>
-          <tr>
-            <th scope="row">Next</th>
-            <td>
-              <kbd>→</kbd> <kbd>↓</kbd> <kbd>Space</kbd> <kbd>Page Down</kbd>
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">Previous</th>
-            <td>
-              <kbd>←</kbd> <kbd>↑</kbd> <kbd>Shift Space</kbd>
-              <kbd>Page Up</kbd>
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">First, last</th>
-            <td><kbd>Home</kbd> <kbd>End</kbd></td>
-          </tr>
-          <tr>
-            <th scope="row">Leave an editor</th>
-            <td><kbd>Esc</kbd></td>
-          </tr>
-        </table>
+      <section class="demo" id="kaart">
+        <h2>Dit gaan we maken</h2>
         <div>
-          <p>
-            The URL defines state holding the slide number. You can link to
-            slides directly: <a href="#5">go to slide 5</a>.
-          </p>
-          <p>
-            Numbers shift when you move slides. Give a section an
-            <code>id</code> for a link that lasts:
-          </p>
           <ul>
-            <li><a href="#layouts">Layouts</a></li>
-            <li><a href="#code">Code</a></li>
-            <li><a href="#markdown">Markdown</a></li>
-            <li><a href="#finish">Finishing touches</a></li>
+            <li><a href="#vormen">Basisvormen</a></li>
+            <li><a href="#viewbox">Viewport en viewBox</a></li>
+            <li>
+              <a href="#polygon">Bergen met <code>polygon</code></a>
+            </li>
+            <li>
+              <a href="#path">Een boom met <code>path</code></a>
+            </li>
+            <li><a href="#pattern">Patronen</a></li>
+            <li><a href="#tekst">Tekst</a></li>
           </ul>
-        </div>
-      </section>
-
-      <!-- MARK: Layouts
-      -->
-
-      <section class="split" id="layouts">
-        <h2><code>split</code> makes two equal columns</h2>
-        <div>
-          <p>Every direct child of the section fills one cell.</p>
           <p>
-            Wrap elements in a <code>div</code> to keep them together, like
-            these two paragraphs.
+            Loop je vast? Op <a href="#code">de laatste slide met code</a> staat
+            de hele kaart.
           </p>
         </div>
-        <p>The heading is the exception: it always spans the full width.</p>
-      </section>
-
-      <section class="split wide-end">
-        <hgroup>
-          <h2><code>split wide-end</code> makes the second column wider</h2>
-          <p>
-            An <code>hgroup</code> keeps a subtitle like this with its heading.
-          </p>
-        </hgroup>
-        <p>One third, for a short remark.</p>
-        <p>
-          Two thirds, for the longer story. Use <code>wide-start</code> to turn
-          it around. Both also work with the live examples further on.
-        </p>
-      </section>
-
-      <section class="thirds">
-        <h2><code>thirds</code> makes three</h2>
-        <p>On a narrow screen the columns stack, and the slide grows to fit.</p>
-        <p>The breakpoint is a container query on <code>main</code>.</p>
-        <p>In print, the columns always stay.</p>
-      </section>
-
-      <section class="center middle">
-        <h2><code>center middle</code></h2>
-        <p>
-          Align any layout with <code>center</code>, <code>right</code>,
-          <code>middle</code> and <code>bottom</code>.
-        </p>
-      </section>
-
-      <section class="right bottom">
-        <h2><code>right bottom</code></h2>
-        <p>The opposite corner. Left and top are standard.</p>
-      </section>
-
-      <section class="full" style="color: white">
-        <svg
-          viewBox="0 0 1600 900"
-          preserveAspectRatio="xMidYMid slice"
-          role="img"
-          aria-label="Layered green hills"
-        >
-          <rect width="1600" height="900" fill="#dfe9d8" />
-          <path d="M0 450 Q400 250 800 430 T1600 380 V900 H0Z" fill="#a9c79b" />
-          <path d="M0 600 Q500 420 900 590 T1600 540 V900 H0Z" fill="#5d8f5a" />
-          <path d="M0 740 Q400 620 900 730 T1600 690 V900 H0Z" fill="#234a30" />
-        </svg>
-        <hgroup>
-          <h2><code>full</code> fills the slide</h2>
-          <p>
-            With an SVG here, but an image, video or iframe works too. Inline
-            CSS makes the text white.
-          </p>
-        </hgroup>
-      </section>
-
-      <section class="sidebar">
-        <h2>Make your own layout</h2>
-        <p>Set <code>--columns</code> and use your class, as on this slide.</p>
-        <div>
-          <textarea name="css" readonly>
-            @layer layouts {
-              .sidebar {
-                --columns: 12rem minmax(0, 1fr);
-              }
-            }
-          </textarea>
-          <p>
-            Put it in <code>theme.css</code>. The <code>layouts</code> layer
-            makes sure it stacks on narrow screens too.
-          </p>
-        </div>
-      </section>
-
-      <!-- MARK: Code
-      -->
-
-      <section id="code">
-        <h2>Code goes in a <code>textarea</code></h2>
-        <textarea name="html" readonly>
-          <section class="demo">
-            <h2>Title</h2>
-            <textarea name="html"> … &lt;/textarea>
-            <textarea name="css"> … &lt;/textarea>
-            <iframe title="What the result shows"></iframe>
-          </section>
-        </textarea>
-        <p>
-          Name it <code>html</code>, <code>css</code>, <code>svg</code> or
-          <code>js</code>. Markup needs no escaping, except for a closing
-          textarea tag and entities. This one is <code>readonly</code>, so you
-          can’t edit it.
-        </p>
-      </section>
-
-      <section class="demo">
-        <h2><code>demo</code> puts code beside its result</h2>
-        <textarea name="html">
-          <button>Hover me</button>
-        </textarea>
-        <textarea name="css">
-          body {
-            display: grid;
-            place-content: center;
-            min-height: 100vh;
-            margin: 0;
-          }
-
-          button {
-            font: inherit;
-            padding: .5em 1em;
-            border: 2px solid;
-            border-radius: 2em;
-            background: gold;
-            transition: scale .2s;
-
-            &:hover {
-              scale: 1.2;
-            }
+        <textarea name="css" hidden>
+          svg {
+            display: block;
+            height: 90vh;
+            margin: auto;
+            fill: white;
+            stroke: crimson;
+            stroke-width: 3;
           }
         </textarea>
-        <iframe title="A round yellow button"></iframe>
-      </section>
+        <textarea name="svg" hidden>
+          <svg viewBox="0 0 300 400">
+            <defs>
+              <pattern id="strepen" width="8" height="8"
+                patternUnits="userSpaceOnUse"
+                patternTransform="rotate(45)">
+                <line x1="4" y1="0" x2="4" y2="8"
+                  stroke-width="2" />
+              </pattern>
+              <pattern id="stippen" width="10" height="10"
+                patternUnits="userSpaceOnUse"
+                fill="crimson" stroke="none">
+                <circle cx="2.5" cy="2.5" r="1.5" />
+                <circle cx="7.5" cy="7.5" r="1.5" />
+              </pattern>
+            </defs>
 
-      <section class="demo stacked">
-        <h2><code>demo stacked</code> puts the result below</h2>
-        <textarea name="html">
-          <ul>
-            <li>One</li>
-            <li>Two</li>
-            <li>Three</li>
-          </ul>
-        </textarea>
-        <textarea name="css">
-          ul {
-            display: flex;
-            gap: 1rem;
-            padding: 0;
-            list-style: none;
-          }
-          li {
-            flex: 1;
-            padding: 1rem;
-            background: lightblue;
-          }
-        </textarea>
-        <iframe title="Three boxes in a row"></iframe>
-      </section>
+            <!-- Zon -->
+            <circle cx="215" cy="80" r="45"
+              fill="url(#stippen)" />
 
-      <section class="demo wide-start">
-        <h2>SVG works the same way, here with <code>wide-start</code></h2>
-        <textarea name="svg">
-          <svg viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="40"
-              fill="none" stroke="seagreen" stroke-width="4" />
-            <path d="M50 80 V45 M50 60 Q30 55 30 35 Q50 38 50 60
-              M50 50 Q70 45 70 25 Q50 28 50 50"
-              fill="yellowgreen" stroke="seagreen" stroke-width="3" />
+            <!-- Kerstballen -->
+            <line x1="60" y1="2" x2="60" y2="70" />
+            <circle cx="60" cy="80" r="10" />
+            <line x1="110" y1="2" x2="110" y2="30" />
+            <circle cx="110" cy="40" r="10" />
+
+            <!-- Bergen -->
+            <polygon fill="url(#strepen)"
+              points="111,398 230,160 310,320 310,398" />
+            <polygon
+              points="-10,410 -10,260 100,150 310,360 310,410" />
+
+            <!-- Boom -->
+            <path fill="none"
+              d="M100 200 V350
+                M90 210 L100 200 L110 210
+                M80 235 L100 215 L120 235
+                M70 260 L100 230 L130 260
+                M60 285 L100 245 L140 285
+                M50 310 L100 260 L150 310
+                M40 335 L100 275 L160 335" />
+
+            <!-- Tekst -->
+            <text x="150" y="380" text-anchor="middle"
+              font-family="Georgia, serif" font-size="28"
+              fill="crimson" stroke="none">
+              Fijne feestdagen
+            </text>
+
+            <!-- Kader -->
+            <rect x="1.5" y="1.5" width="297" height="397" rx="12"
+              fill="none" />
           </svg>
         </textarea>
-        <iframe title="A seedling in a circle"></iframe>
-      </section>
-
-      <section class="demo">
-        <h2><code>hidden</code> code still counts</h2>
-        <textarea name="css">
-          p {
-            rotate: 5deg;
-            font: 2rem system-ui;
-          }
-        </textarea>
-        <textarea name="html" hidden>
-          <p>My HTML is hidden.</p>
-        </textarea>
-        <iframe title="A tilted sentence"></iframe>
-      </section>
-
-      <section class="split">
-        <h2>Compare two examples with a <code>figure</code> each</h2>
-        <figure>
-          <figcaption>Wraps greedily</figcaption>
-          <textarea name="css">
-            h1 { text-wrap: wrap }
-          </textarea>
-          <textarea name="html" hidden>
-            <h1>A heading that is just too long to fit</h1>
-          </textarea>
-          <iframe title="Heading with a short last line"></iframe>
-        </figure>
-        <figure>
-          <figcaption>Balances its lines</figcaption>
-          <textarea name="css">
-            h1 { text-wrap: balance }
-          </textarea>
-          <textarea name="html" hidden>
-            <h1>A heading that is just too long to fit</h1>
-          </textarea>
-          <iframe title="Heading with lines of similar length"></iframe>
-        </figure>
-      </section>
-
-      <section class="demo">
-        <h2>JavaScript runs when you stop typing</h2>
-        <textarea name="html">
-          <button>0</button>
-        </textarea>
-        <textarea name="js">
-          const button = document.querySelector('button')
-
-          button.addEventListener('click', () => {
-            button.textContent++
-          })
-        </textarea>
-        <iframe title="A button that counts clicks"></iframe>
-      </section>
-
-      <section class="demo">
-        <hgroup>
-          <h2><code>sandbox</code> sets what an example may do</h2>
-          <p>
-            Scripts can’t reach the deck, and pop-ups are blocked. This example
-            allows them with <code>allow-scripts allow-modals</code>.
-          </p>
-        </hgroup>
-        <textarea name="html">
-          <button onclick="alert('Hello')">
-            Say hello
-          </button>
-        </textarea>
         <iframe
-          title="A button that opens a pop-up"
-          sandbox="allow-scripts allow-modals"
+          title="Kerstkaart met een zon, kerstballen, bergen, een boom en de tekst Fijne feestdagen"
         ></iframe>
       </section>
 
-      <!-- MARK: Markdown
-      -->
-
-      <section id="markdown">
-        <script type="text/markdown">
-          ## Or write in _Markdown_
-
-          This slide is a `script` with the type `text/markdown` inside a section.
-
-          - Handy for slides that are **mostly text**
-          - Layout classes work as usual
-          - You can mix in <abbr title="HyperText Markup Language">HTML</abbr>
-        </script>
-      </section>
-
-      <section class="demo wide-end">
-        <script type="text/markdown">
-          ## Fenced code in markdown becomes a live example too
-
-          ```css
-          p {
-            font: 3rem/1 serif;
-            color: rebeccapurple;
-          }
-          ```
-
-          ```html
-          <p>Edit me too.</p>
-          ```
-
-          <iframe title="Large purple text"></iframe>
-        </script>
-      </section>
-
-      <!-- MARK: Finishing touches
-      -->
-
-      <section class="split" id="finish">
-        <h2>Style it in <code>theme.css</code></h2>
-        <textarea name="css" readonly>
-          :root {
-            --ink: darkslategray;
-            --paper: ivory;
-            --slide-gap: 2rem;
-            --code-size: 0.8em;
-          }
-
-          body {
-            font-family: Georgia, serif;
-          }
+      <section class="split wide-start" id="begin">
+        <h2>Begin in een nieuw HTML-bestand</h2>
+        <textarea name="html" readonly>
+        <!doctype html>
+        <html lang="nl">
+          <head>
+            <meta charset="utf-8" />
+            <title>Kerstkaart</title>
+            <style>
+              svg {
+                fill: white;
+                stroke: crimson;
+                stroke-width: 3;
+              }
+            </style>
+          </head>
+          <body>
+            <svg>
+            </svg>
+          </body>
+        </html>
         </textarea>
         <div>
           <p>
-            Your rules always win, because the other stylesheets use cascade
-            layers.
+            Maak een nieuw bestand <code>kerstkaart.html</code> en open het in
+            je browser en in VSCod(ium/e).
           </p>
           <p>
-            Colours follow the light or dark mode of your device. The browser
-            window around results is styled here too.
+            Neem de code hiernaast over om mee te beginnen. Je ziet nog niets
+            omdat we de SVG nog moeten gaan tekenen.
+          </p>
+          <p>
+            In &lt;style&gt; staat een aanroep naar svg. Alle SVG vormen erven
+            <code>fill</code>, <code>stroke</code> en <code>stroke-width</code>.
           </p>
         </div>
       </section>
 
-      <section class="thirds">
-        <h2>Present it, or share it</h2>
-        <div>
-          <h3>Offline</h3>
+      <!-- MARK: Stap 1, basisvormen (8 minuten)
+      -->
+
+      <section class="demo" id="vormen">
+        <hgroup>
+          <h2>Teken de zon met <code>circle</code></h2>
           <p>
-            Everything is in the folder. Open <code>index.html</code> and you
-            can start.
+            In SVG maak je cirkels met het <code>&lt;circle&gt;</code> element.
+            De attributen <code>cx</code> en <code>cy</code> zijn het middelpunt
+            en <code>r</code> is de straal. Het nulpunt in de tekening ligt
+            linksboven, de <code>x</code>-as loopt naar rechts en
+            <code>y</code>-as loopt omlaag.
           </p>
+        </hgroup>
+        <textarea name="svg">
+          <svg>
+            <!-- Zon -->
+            <circle cx="215" cy="80" r="45" />
+          </svg>
+        </textarea>
+        <textarea name="css">
+          svg {
+            fill: white;
+            stroke: crimson;
+            stroke-width: 3;
+          }
+        </textarea>
+        <iframe title="Een cirkel met een rode rand"></iframe>
+      </section>
+
+      <section class="demo">
+        <hgroup>
+          <h2>Een kerstbal: <code>line</code> en <code>circle</code></h2>
+          <p>
+            Een lijn loopt van coördinaat <code>(x1,y1)</code> naar
+            <code>(x2,y2)</code>.
+          </p>
+        </hgroup>
+        <textarea name="css" hidden>
+          svg {
+            fill: white;
+            stroke: crimson;
+            stroke-width: 3;
+          }
+        </textarea>
+        <textarea name="svg">
+          <svg>
+            <!-- Zon -->
+            <circle cx="215" cy="80" r="45" />
+
+            <!-- Kerstballen -->
+            <line x1="60" y1="2" x2="60" y2="70" />
+            <circle cx="60" cy="80" r="10" />
+            <line x1="110" y1="2" x2="110" y2="30" />
+            <circle cx="110" cy="40" r="10" />
+          </svg>
+        </textarea>
+        <iframe title="Een zon en twee kerstballen aan een draad"></iframe>
+      </section>
+
+      <section class="demo">
+        <hgroup>
+          <h2>Teken een kader met een <code>rect</code></h2>
+          <p>
+            Zet onder de kerstballen een <code>&lt;rect&gt;</code> neer. Wat
+            onderaan in de code staat wordt als laatste getekend en staat dus op
+            de bovenste laag. Met <code>fill="none"</code> kijk je erdoorheen.
+          </p>
+        </hgroup>
+        <textarea name="css" hidden>
+          svg {
+            fill: white;
+            stroke: crimson;
+            stroke-width: 3;
+          }
+        </textarea>
+        <textarea name="svg">
+          <svg>
+            <!-- Zon -->
+            <circle cx="215" cy="80" r="45" />
+
+            <!-- Kerstballen -->
+            <line x1="60" y1="2" x2="60" y2="70" />
+            <circle cx="60" cy="80" r="10" />
+            <line x1="110" y1="2" x2="110" y2="30" />
+            <circle cx="110" cy="40" r="10" />
+
+            <!-- Kader -->
+            <rect x="1.5" y="1.5" width="297" height="397"
+              fill="none" />
+          </svg>
+        </textarea>
+        <iframe title="Het kader is aan de onderkant afgesneden"></iframe>
+      </section>
+
+      <section class="demo">
+        <hgroup>
+          <h2>Ronde hoekjes met <code>rx</code></h2>
+          <p>
+            Ik vind de rechte hoeken wat scherp, met <code>rx</code> (en
+            <code>ry</code> als je wilt) kan je de straal van de hoek aanpassen.
+            Maar waar is nu de onderkant gebleven?
+          </p>
+        </hgroup>
+        <textarea name="css" hidden>
+          svg {
+            fill: white;
+            stroke: crimson;
+            stroke-width: 3;
+          }
+        </textarea>
+        <textarea name="svg" hidden>
+          <svg>
+            <!-- Zon -->
+            <circle cx="215" cy="80" r="45" />
+
+            <!-- Kerstballen -->
+            <line x1="60" y1="2" x2="60" y2="70" />
+            <circle cx="60" cy="80" r="10" />
+            <line x1="110" y1="2" x2="110" y2="30" />
+            <circle cx="110" cy="40" r="10" />
+        </textarea>
+        <textarea name="svg">
+          <!-- Kader -->
+          <rect x="1.5" y="1.5" width="297" height="397"
+            rx="12" fill="none" />
+        </textarea>
+        <textarea name="svg" hidden>
+          </svg>
+        </textarea>
+        <iframe
+          title="Het kader heeft ronde hoeken, maar is aan de onderkant afgesneden"
+        ></iframe>
+      </section>
+
+      <!-- MARK: Stap 2, viewport en viewBox (5 minuten)
+      -->
+
+      <section class="demo" id="viewbox">
+        <hgroup>
+          <h2><code>viewBox</code> schaalt de tekening</h2>
+          <p>
+            Het getoonde deel van een SVG is standaard 300px x 150px. Met het
+            <code>viewBox</code> attribuut bepaal je welk stuk van de tekening
+            je laat ziet. Neem het viewBox attribuut over. Probeer ook eens
+            <code>0 0 150 200</code> of <code>50 20 300 400</code>.
+          </p>
+        </hgroup>
+        <textarea name="svg">
+          <svg viewBox="0 0 300 400">
+        </textarea>
+        <textarea name="svg" hidden>
+          <!-- Zon -->
+          <circle cx="215" cy="80" r="45" />
+          <!-- Kerstballen -->
+          <line x1="60" y1="2" x2="60" y2="70" />
+          <circle cx="60" cy="80" r="10" />
+          <line x1="110" y1="2" x2="110" y2="30" />
+          <circle cx="110" cy="40" r="10" />
+
+            <!-- Kader -->
+            <rect x="1.5" y="1.5" width="297" height="397" rx="12"
+              fill="none" />
+          </svg>
+        </textarea>
+        <textarea name="css">
+          svg {
+            /* Nieuw: de maat op de pagina */
+            display: block;
+            height: 90vh;
+            margin: auto;
+
+            fill: white;
+            stroke: crimson;
+            stroke-width: 3;
+          }
+        </textarea>
+        <iframe title="Het hele kader past in beeld"></iframe>
+      </section>
+
+      <!-- MARK: Stap 3, polygon (4 minuten)
+      -->
+
+      <section class="demo" id="polygon">
+        <hgroup>
+          <h2>Teken bergen met <code>polygon</code></h2>
+          <p>
+            Elk paar is een hoekpunt: <code>x,y</code>. Zet ze in je code boven
+            het kader. Wat buiten de <code>viewBox</code> valt, zie je niet.
+          </p>
+        </hgroup>
+        <textarea name="css" hidden>
+          svg {
+            display: block;
+            height: 90vh;
+            margin: auto;
+            fill: white;
+            stroke: crimson;
+            stroke-width: 3;
+          }
+        </textarea>
+        <textarea name="svg" hidden>
+          <svg viewBox="0 0 300 400">
+          <!-- Zon -->
+          <circle cx="215" cy="80" r="45" />
+          <!-- Kerstballen -->
+          <line x1="60" y1="2" x2="60" y2="70" />
+          <circle cx="60" cy="80" r="10" />
+          <line x1="110" y1="2" x2="110" y2="30" />
+          <circle cx="110" cy="40" r="10" />
+        </textarea>
+        <textarea name="svg">
+          <!-- Bergen -->
+          <polygon
+            points="111,398 230,160 310,320 310,398" />
+          <polygon
+            points="-10,410 -10,260 100,150 310,360 310,410" />
+        </textarea>
+        <textarea name="svg" hidden>
+
+            <!-- Kader -->
+            <rect x="1.5" y="1.5" width="297" height="397" rx="12"
+              fill="none" />
+          </svg>
+        </textarea>
+        <iframe title="Twee bergen, de voorste over de achterste"></iframe>
+      </section>
+
+      <!-- MARK: Stap 4, path (6 minuten)
+      -->
+
+      <section class="demo" id="path">
+        <hgroup>
+          <h2>Teken een boom met <code>path</code></h2>
+          <p>
+            <code>M</code>(ove) verplaatst de pen, <code>L</code>(ine) trekt een
+            lijn en <code>V</code>(ertical) een verticale lijn. Zo past de hele
+            boom in één element.
+          </p>
+        </hgroup>
+        <textarea name="css" hidden>
+          svg {
+            display: block;
+            height: 90vh;
+            margin: auto;
+            fill: white;
+            stroke: crimson;
+            stroke-width: 3;
+          }
+        </textarea>
+        <textarea name="svg" hidden>
+          <svg viewBox="0 0 300 400">
+          <!-- Zon -->
+          <circle cx="215" cy="80" r="45" />
+          <!-- Kerstballen -->
+          <line x1="60" y1="2" x2="60" y2="70" />
+          <circle cx="60" cy="80" r="10" />
+          <line x1="110" y1="2" x2="110" y2="30" />
+          <circle cx="110" cy="40" r="10" />
+          <polygon
+            points="111,398 230,160 310,320 310,398" />
+          <polygon
+            points="-10,410 -10,260 100,150 310,360 310,410" />
+        </textarea>
+        <textarea name="svg">
+          <!-- Boom -->
+          <path fill="none"
+            d="M100 200 V350
+              M90 210 L100 200 L110 210
+              M80 235 L100 215 L120 235
+              M70 260 L100 230 L130 260
+              M60 285 L100 245 L140 285
+              M50 310 L100 260 L150 310
+              M40 335 L100 275 L160 335" />
+        </textarea>
+        <textarea name="svg" hidden>
+
+            <!-- Kader -->
+            <rect x="1.5" y="1.5" width="297" height="397" rx="12"
+              fill="none" />
+          </svg>
+        </textarea>
+        <iframe title="Een kerstboom op de voorste berg"></iframe>
+      </section>
+
+      <!-- MARK: Stap 5, patronen (7 minuten)
+      -->
+
+      <section class="demo" id="pattern">
+        <hgroup>
+          <h2>Streepjes met een <code>pattern</code></h2>
+          <p>
+            Een patroon is een tegel die zich herhaalt. Zet
+            <code>defs</code> bovenaan de <code>svg</code> en gebruik het
+            patroon in het <code>fill</code> attribuut van de achterste berg.
+          </p>
+        </hgroup>
+        <textarea name="css" hidden>
+          svg {
+            display: block;
+            height: 90vh;
+            margin: auto;
+            fill: white;
+            stroke: crimson;
+            stroke-width: 3;
+          }
+        </textarea>
+        <textarea name="svg" hidden>
+          <svg viewBox="0 0 300 400">
+        </textarea>
+        <textarea name="svg">
+          <defs>
+            <pattern id="strepen" width="8" height="8"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(45)">
+              <line x1="4" y1="0" x2="4" y2="8"
+                stroke-width="2" />
+            </pattern>
+          </defs>
+        </textarea>
+        <textarea name="svg" hidden>
+          <!-- Zon -->
+          <circle cx="215" cy="80" r="45" />
+          <!-- Kerstballen -->
+          <line x1="60" y1="2" x2="60" y2="70" />
+          <circle cx="60" cy="80" r="10" />
+          <line x1="110" y1="2" x2="110" y2="30" />
+          <circle cx="110" cy="40" r="10" />
+        </textarea>
+        <textarea name="svg">
+          <polygon fill="url(#strepen)"
+            points="111,398 230,160 310,320 310,398" />
+        </textarea>
+        <textarea name="svg" hidden>
+          <polygon
+            points="-10,410 -10,260 100,150 310,360 310,410" />
+          <!-- Boom -->
+          <path fill="none"
+            d="M100 200 V350
+              M90 210 L100 200 L110 210
+              M80 235 L100 215 L120 235
+              M70 260 L100 230 L130 260
+              M60 285 L100 245 L140 285
+              M50 310 L100 260 L150 310
+              M40 335 L100 275 L160 335" />
+
+            <!-- Kader -->
+            <rect x="1.5" y="1.5" width="297" height="397" rx="12"
+              fill="none" />
+          </svg>
+        </textarea>
+        <iframe title="De achterste berg heeft schuine strepen"></iframe>
+      </section>
+
+      <section class="demo">
+        <hgroup>
+          <h2>Stipjes voor de zon</h2>
+          <p>
+            Zet dit patroon ook in <code>&lt;defs&gt;</code>. Met de stippen
+            schuin onder elkaar verspringen de rijen om en om. Pas vervolgens de
+            <code>&lt;circle&gt;</code> aan en voeg het patroon toe in het
+            <code>fill</code> attribuut.
+          </p>
+        </hgroup>
+        <textarea name="css" hidden>
+          svg {
+            display: block;
+            height: 90vh;
+            margin: auto;
+            fill: white;
+            stroke: crimson;
+            stroke-width: 3;
+          }
+        </textarea>
+        <textarea name="svg" hidden>
+          <svg viewBox="0 0 300 400">
+          <defs>
+          <pattern id="strepen" width="8" height="8"
+            patternUnits="userSpaceOnUse"
+            patternTransform="rotate(45)">
+            <line x1="4" y1="0" x2="4" y2="8"
+              stroke-width="2" />
+          </pattern>
+        </textarea>
+        <textarea name="svg">
+          <!-- Voeg dit toe in defs -->
+          <pattern id="stippen" width="10" height="10"
+            patternUnits="userSpaceOnUse"
+            fill="crimson" stroke="none">
+            <circle cx="2.5" cy="2.5" r="1.5" />
+            <circle cx="7.5" cy="7.5" r="1.5" />
+          </pattern>
+        </textarea>
+        <textarea name="svg" hidden>
+          </defs>
+        </textarea>
+        <textarea name="svg">
+          <!-- Zon -->
+          <circle cx="215" cy="80" r="45"
+            fill="url(#stippen)" />
+        </textarea>
+        <textarea name="svg" hidden>
+          <!-- Kerstballen -->
+          <line x1="60" y1="2" x2="60" y2="70" />
+          <circle cx="60" cy="80" r="10" />
+          <line x1="110" y1="2" x2="110" y2="30" />
+          <circle cx="110" cy="40" r="10" />
+          <polygon fill="url(#strepen)"
+            points="111,398 230,160 310,320 310,398" />
+          <polygon
+            points="-10,410 -10,260 100,150 310,360 310,410" />
+          <!-- Boom -->
+          <path fill="none"
+            d="M100 200 V350
+              M90 210 L100 200 L110 210
+              M80 235 L100 215 L120 235
+              M70 260 L100 230 L130 260
+              M60 285 L100 245 L140 285
+              M50 310 L100 260 L150 310
+              M40 335 L100 275 L160 335" />
+
+            <!-- Kader -->
+            <rect x="1.5" y="1.5" width="297" height="397" rx="12"
+              fill="none" />
+          </svg>
+        </textarea>
+        <iframe title="De zon is gevuld met stippen"></iframe>
+      </section>
+
+      <!-- MARK: Stap 6, tekst (3 minuten)
+      -->
+
+      <section class="demo" id="tekst">
+        <hgroup>
+          <h2>Een wens met <code>text</code></h2>
+          <p>
+            Met <code>y</code> stel je de <i>baseline</i> van de letters in.
+            Tekst erft ook de met <code>&lt;style&gt;</code> ingestelde
+            <code>fill</code> en <code>stroke</code>, dus die overschrijven we
+            hier met inline attributen.
+          </p>
+        </hgroup>
+        <textarea name="css" hidden>
+          svg {
+            display: block;
+            height: 90vh;
+            margin: auto;
+            fill: white;
+            stroke: crimson;
+            stroke-width: 3;
+          }
+        </textarea>
+        <textarea name="svg" hidden>
+          <svg viewBox="0 0 300 400">
+          <defs>
+            <pattern id="strepen" width="8" height="8"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(45)">
+              <line x1="4" y1="0" x2="4" y2="8"
+                stroke-width="2" />
+            </pattern>
+            <pattern id="stippen" width="10" height="10"
+              patternUnits="userSpaceOnUse"
+              fill="crimson" stroke="none">
+              <circle cx="2.5" cy="2.5" r="1.5" />
+              <circle cx="7.5" cy="7.5" r="1.5" />
+            </pattern>
+          </defs>
+          <circle cx="215" cy="80" r="45"
+            fill="url(#stippen)" />
+          <!-- Kerstballen -->
+          <line x1="60" y1="2" x2="60" y2="70" />
+          <circle cx="60" cy="80" r="10" />
+          <line x1="110" y1="2" x2="110" y2="30" />
+          <circle cx="110" cy="40" r="10" />
+          <polygon fill="url(#strepen)"
+            points="111,398 230,160 310,320 310,398" />
+          <polygon
+            points="-10,410 -10,260 100,150 310,360 310,410" />
+          <!-- Boom -->
+          <path fill="none"
+            d="M100 200 V350
+              M90 210 L100 200 L110 210
+              M80 235 L100 215 L120 235
+              M70 260 L100 230 L130 260
+              M60 285 L100 245 L140 285
+              M50 310 L100 260 L150 310
+              M40 335 L100 275 L160 335" />
+        </textarea>
+        <textarea name="svg">
+          <!-- Tekst -->
+          <text x="150" y="380" text-anchor="middle"
+            font-family="Georgia, serif" font-size="28"
+            fill="crimson" stroke="none">
+            Fijne feestdagen
+          </text>
+        </textarea>
+        <textarea name="svg" hidden>
+
+            <!-- Kader -->
+            <rect x="1.5" y="1.5" width="297" height="397" rx="12"
+              fill="none" />
+          </svg>
+        </textarea>
+        <iframe title="Onderaan de kaart staat Fijne feestdagen"></iframe>
+      </section>
+
+      <!-- MARK: Bonus, voor wie tijd over heeft
+      -->
+
+      <section class="demo" id="bonus">
+        <hgroup>
+          <h2>Kerstbonus: een cadeau met een strikje</h2>
+          <p>
+            <code>C</code>(urve) tekent een kromme: twee handvatten die de
+            buiging van de kromme bepalen en tenslotte het eindpunt (=begin).
+          </p>
+        </hgroup>
+        <textarea name="css" hidden>
+          svg {
+            display: block;
+            height: 90vh;
+            margin: auto;
+            fill: white;
+            stroke: crimson;
+            stroke-width: 3;
+          }
+        </textarea>
+        <textarea name="svg" hidden>
+          <svg viewBox="0 0 300 400">
+          <defs>
+            <pattern id="strepen" width="8" height="8"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(45)">
+              <line x1="4" y1="0" x2="4" y2="8"
+                stroke-width="2" />
+            </pattern>
+            <pattern id="stippen" width="10" height="10"
+              patternUnits="userSpaceOnUse"
+              fill="crimson" stroke="none">
+              <circle cx="2.5" cy="2.5" r="1.5" />
+              <circle cx="7.5" cy="7.5" r="1.5" />
+            </pattern>
+          </defs>
+          <circle cx="215" cy="80" r="45"
+            fill="url(#stippen)" />
+          <!-- Kerstballen -->
+          <line x1="60" y1="2" x2="60" y2="70" />
+          <circle cx="60" cy="80" r="10" />
+          <line x1="110" y1="2" x2="110" y2="30" />
+          <circle cx="110" cy="40" r="10" />
+          <polygon fill="url(#strepen)"
+            points="111,398 230,160 310,320 310,398" />
+          <polygon
+            points="-10,410 -10,260 100,150 310,360 310,410" />
+          <!-- Boom -->
+          <path fill="none"
+            d="M100 200 V350
+              M90 210 L100 200 L110 210
+              M80 235 L100 215 L120 235
+              M70 260 L100 230 L130 260
+              M60 285 L100 245 L140 285
+              M50 310 L100 260 L150 310
+              M40 335 L100 275 L160 335" />
+          <!-- Tekst -->
+          <text x="150" y="380" text-anchor="middle"
+            font-family="Georgia, serif" font-size="28"
+            fill="crimson" stroke="none">
+            Fijne feestdagen
+          </text>
+        </textarea>
+        <textarea name="svg">
+          <!-- Cadeau -->
+          <rect x="205" y="310" width="50" height="40" />
+          <line x1="230" y1="310" x2="230" y2="350" />
+          <path d="M230 310 
+              C190 300 210 270 230 310
+              C250 270 270 300 230 310" />
+        </textarea>
+        <textarea name="svg" hidden>
+
+            <!-- Kader -->
+            <rect x="1.5" y="1.5" width="297" height="397" rx="12"
+              fill="none" />
+          </svg>
+        </textarea>
+        <iframe title="Een cadeau met een strik naast de boom"></iframe>
+      </section>
+
+      <!-- MARK: Afsluiting (2 minuten)
+      -->
+
+      <section class="demo" id="code">
+        <h2>De hele kaart</h2>
+        <textarea name="html">
+          <!doctype html>
+          <html lang="nl">
+            <head>
+              <meta charset="utf-8" />
+              <title>Kerstkaart</title>
+              <style>
+                svg {
+                  display: block;
+                  height: 90vh;
+                  margin: auto;
+                  fill: white;
+                  stroke: crimson;
+                  stroke-width: 3;
+                }
+              </style>
+            </head>
+            <body>
+              <svg viewBox="0 0 300 400">
+                <defs>
+                  <pattern id="strepen" width="8" height="8"
+                    patternUnits="userSpaceOnUse"
+                    patternTransform="rotate(45)">
+                    <line x1="4" y1="0" x2="4" y2="8"
+                      stroke-width="2" />
+                  </pattern>
+                  <pattern id="stippen" width="10" height="10"
+                    patternUnits="userSpaceOnUse"
+                    fill="crimson" stroke="none">
+                    <circle cx="2.5" cy="2.5" r="1.5" />
+                    <circle cx="7.5" cy="7.5" r="1.5" />
+                  </pattern>
+                </defs>
+
+                <!-- Zon -->
+                <circle cx="215" cy="80" r="45"
+                  fill="url(#stippen)" />
+
+                <!-- Kerstballen -->
+                <line x1="60" y1="2" x2="60" y2="70" />
+                <circle cx="60" cy="80" r="10" />
+                <line x1="110" y1="2" x2="110" y2="30" />
+                <circle cx="110" cy="40" r="10" />
+
+                <!-- Bergen -->
+                <polygon fill="url(#strepen)"
+                  points="111,398 230,160 310,320 310,398" />
+                <polygon
+                  points="-10,410 -10,260 100,150 310,360 310,410" />
+
+                <!-- Boom -->
+                <path fill="none"
+                  d="M100 200 V350
+                    M90 210 L100 200 L110 210
+                    M80 235 L100 215 L120 235
+                    M70 260 L100 230 L130 260
+                    M60 285 L100 245 L140 285
+                    M50 310 L100 260 L150 310
+                    M40 335 L100 275 L160 335" />
+
+                <!-- Tekst -->
+                <text x="150" y="380" text-anchor="middle"
+                  font-family="Georgia, serif" font-size="28"
+                  fill="crimson" stroke="none">
+                  Fijne feestdagen
+                </text>
+
+                <!-- Cadeau -->
+                <rect x="205" y="310" width="50" height="40" />
+                <line x1="230" y1="310" x2="230" y2="350" />
+                <path d="M230 310 C190 300 210 270 230 310
+                  C250 270 270 300 230 310" />
+
+                <!-- Kader -->
+                <rect x="1.5" y="1.5" width="297" height="397" rx="12"
+                  fill="none" />
+              </svg>
+            </body>
+          </html>
+        </textarea>
+        <iframe title="De complete kerstkaart"></iframe>
+      </section>
+
+      <section class="split" id="uitdagingen">
+        <h2>Maak er jouw eigen kaart van</h2>
+        <div>
+          <p>Om mee te beginnen:</p>
+          <ul>
+            <li>Kies een andere kleur of een ander patroon</li>
+            <li>Hang meer kerstballen in je kaart</li>
+            <li>Zet een piek op de boom met <code>polygon</code></li>
+            <li>Schrijf je eigen wens</li>
+            <li>
+              Beschrijf de kaart in een <code>title</code> element in de SVG,
+              voor
+              <i>screenreaders</i>
+            </li>
+            <li>Teken met kromme lijnen een hulsttakje</li>
+          </ul>
         </div>
         <div>
-          <h3>Online</h3>
-          <p>
-            Put the folder on a web server and send a link to any slide, such as
-            <a href="#code">#code</a>.
-          </p>
-        </div>
-        <div>
-          <h3>On paper</h3>
-          <p>
-            Print the deck and choose <em>Save as PDF</em>. Every slide becomes
-            one page.
-          </p>
+          <p>Voor een uitdaging:</p>
+          <ul>
+            <li>
+              Plant een heel bos met <code>symbol</code> en <code>use</code>
+            </li>
+            <li>Geef de zon een verloop met <code>radialGradient</code></li>
+            <li>
+              Laat de zon opkomen of de kerstballen zwaaien met
+              <code>@keyframes</code>
+            </li>
+            <li>Laat het sneeuwen met een bewegend <code>pattern</code></li>
+            <li>
+              Laat de boom tekenend ontstaan door animatie van de
+              <code>stroke-dashoffset</code> property
+            </li>
+            <li>
+              Maak een <i>dark-mode</i> met <code>prefers-color-scheme</code>
+            </li>
+          </ul>
         </div>
       </section>
 
-      <section class="cover center">
-        <h1>Your turn</h1>
-        <p>
-          Replace these slides with your own. The
-          <a href="https://github.com/ju5tu5/jPress#readme">README</a> explains
-          everything in detail, or go <a href="#start">back to the start</a>.
-        </p>
+      <section class="split" id="lezen">
+        <h2>Verder lezen in de kerstvakantie</h2>
+        <div>
+          <p>Per onderdeel, op MDN:</p>
+          <ul>
+            <li>
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Basic_shapes"
+                hreflang="en"
+                >Basisvormen</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/viewBox"
+                hreflang="en"
+                ><code>viewBox</code></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/polygon"
+                hreflang="en"
+                >Bergen met <code>polygon</code></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Paths"
+                hreflang="en"
+                >Een boom met <code>path</code></a
+              >
+              en
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/d"
+                hreflang="en"
+                >alle commando’s</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Patterns"
+                hreflang="en"
+                >Patronen</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Texts"
+                hreflang="en"
+                >Tekst</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Fills_and_strokes"
+                hreflang="en"
+                ><code>fill</code> en <code>stroke</code></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p>Om mee te spelen en verder te gaan:</p>
+          <ul>
+            <li>
+              <a href="https://svg-tutorial.com/" hreflang="en"
+                >SVG Tutorial, met een peperkoekpoppetje</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.joshwcomeau.com/svg/friendly-introduction-to-svg"
+                hreflang="en"
+                >A Friendly Introduction to SVG</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.joshwcomeau.com/svg/interactive-guide-to-paths/"
+                hreflang="en"
+                >An Interactive Guide to SVG Paths</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://sarasoueidan.com/blog/svg-coordinate-systems/"
+                hreflang="en"
+                >De viewport en <code>viewBox</code> uitgediept</a
+              >
+            </li>
+          </ul>
+        </div>
       </section>
     </main>
 
     <footer>
-      <p><time datetime="2026-12-15">15 December 2026</time></p>
-      <!-- Slide number will be rendered on the right -->
+      <p>Frontend Design &amp; Development</p>
     </footer>
   </body>
 </html>

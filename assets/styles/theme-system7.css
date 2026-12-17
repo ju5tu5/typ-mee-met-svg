@@ -104,8 +104,8 @@ body {
     /* Margin above and below, because a slide is as high as main. Padding at the
        sides, so you can scroll there too. */
     > main {
-      margin-block: calc(6 * var(--pixel));
-      padding-inline: calc(8 * var(--pixel));
+      margin-block: calc(9 * var(--pixel));
+      padding-inline: calc(12 * var(--pixel));
     }
   }
 }
@@ -119,6 +119,20 @@ h3 {
   line-height: 1.15;
 }
 
+/* A readable line length, also when the paragraph has the whole slide. */
+main p {
+  max-inline-size: 45ch;
+}
+
+/* Keeps a paragraph inside an hgroup or div aligned with its slide. */
+main > .center p {
+  margin-inline: auto;
+}
+
+main > .right p {
+  margin-inline-start: auto;
+}
+
 a {
   color: inherit;
 }
@@ -128,6 +142,29 @@ kbd {
   border: var(--pixel) solid;
   border-radius: calc(3 * var(--pixel));
   font: 0.8em var(--code-font);
+}
+
+/* Every heading trails off in an ellipsis with a text cursor behind it. The
+   cursor is a border, so it stays on the line of the last word and blinks without
+   the ellipsis. The empty text after the slash hides it from screen readers. */
+main :is(h1, h2, h3)::after {
+  content: '…';
+  content: '…' / '';
+
+  @media screen {
+    padding-inline-end: 0.08em;
+    border-inline-end: max(2px, 0.07em) solid;
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    animation: blink 1s step-end infinite;
+  }
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
 }
 
 /* MARK: Windows
